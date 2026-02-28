@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blue Team AI Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-driven blue team engineering, cloud security, and incident response consulting." />
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-alt: #070b1c;
+      --card: #0c1226;
+      --accent: #3ea6ff;
+      --accent-soft: rgba(62, 166, 255, 0.18);
+      --text: #f5f7ff;
+      --muted: #9ca4c0;
+      --border-subtle: rgba(158, 172, 208, 0.18);
+      --danger: #ff5555;
+      --mono: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --shadow-subtle: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --focus-ring: 0 0 0 1px rgba(62, 166, 255, 0.7), 0 0 0 8px rgba(62, 166, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at top left, #13213b 0, #050814 55%, #02030a 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 32px 18px;
+    }
+
+    .page {
+      max-width: 1080px;
+      width: 100%;
+      background: radial-gradient(circle at top, #192238 0, #050814 55%);
+      border-radius: 28px;
+      border: 1px solid rgba(125, 146, 210, 0.18);
+      box-shadow: var(--shadow-soft);
+      padding: 26px 26px 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 3.1fr) minmax(0, 2.4fr);
+      gap: 26px;
+      backdrop-filter: blur(26px);
+    }
+
+    @media (max-width: 880px) {
+      body {
+        padding: 16px 10px;
+      }
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 20px;
+        padding: 20px 16px 18px;
+      }
+    }
+
+    /* Left column */
+
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .brand-block h1 {
+      font-size: clamp(1.7rem, 2.1vw, 2.1rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 100px;
+      background: radial-gradient(circle at top left, rgba(62, 166, 255, 0.3), rgba(19, 27, 59, 0.9));
+      border: 1px solid rgba(146, 192, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(36, 79, 132, 0.4), 0 14px 35px rgba(0, 0, 0, 0.55);
+      font-size: 0.78rem;
+      color: #e8f1ff;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #38ffb7;
+      box-shadow: 0 0 0 4px rgba(56, 255, 183, 0.26);
+    }
+
+    .status-label-main {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    .status-label-sub {
+      color: rgba(211, 220, 255, 0.76);
+      font-size: 0.72rem;
+    }
+
+    .pill-divider {
+      width: 1px;
+      height: 14px;
+      background: linear-gradient(to bottom, rgba(212, 226, 255, 0.05), rgba(212, 226, 255, 0.7), rgba(212, 226, 255, 0.05));
+      margin: 0 3px;
+    }
+
+    .hero-main {
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, rgba(62, 166, 255, 0.08), rgba(11, 21, 46, 0.96));
+      border: 1px solid rgba(133, 164, 224, 0.32);
+      box-shadow: var(--shadow-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: -140px;
+      background-image:
+        radial-gradient(circle at 8% -10%, rgba(62, 166, 255, 0.26) 0, transparent 48%),
+        radial-gradient(circle at 88% 120%, rgba(100, 255, 201, 0.13) 0, transparent 52%);
+      opacity: 1;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-main-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-main {
+        padding: 16px 14px 14px;
+      }
+      .hero-main-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+    }
+
+    .hero-text-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.26em;
+      font-size: 0.7rem;
+      color: rgba(185, 199, 246, 0.86);
+      margin-bottom: 8px;
+    }
+
+    .hero-headline {
+      font-size: clamp(1.5rem, 2.1vw, 1.9rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-headline span {
+      color: var(--accent);
+    }
+
+    .hero-subcopy {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    .hero-subcopy strong {
+      color: #e7edff;
+      font-weight: 500;
+    }
+
+    .hero-metadata-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .meta-pill {
+      font-size: 0.72rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(141, 168, 225, 0.45);
+      background: radial-gradient(circle at 0 0, rgba(62, 166, 255, 0.18), rgba(8, 13, 32, 0.9));
+      color: rgba(226, 233, 255, 0.91);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(62, 166, 255, 0.75);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 18px;
+      padding: 14px 12px 12px;
+      background: radial-gradient(circle at top left, rgba(22, 165, 255, 0.16), rgba(7, 9, 24, 0.97));
+      border: 1px solid rgba(133, 168, 230, 0.4);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+      min-height: 150px;
+      overflow: hidden;
+    }
+
+    .hero-visual-grid {
+      position: relative;
+      border-radius: 12px;
+      border: 1px solid rgba(126, 152, 212, 0.45);
+      background:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding: 12px;
+    }
+
+    .panel-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(179, 196, 241, 0.9);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-label span {
+      color: rgba(120, 211, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: rgba(210, 222, 255, 0.9);
+    }
+
+    .timeline-bullet {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 4px rgba(62, 166, 255, 0.26);
+    }
+
+    .timeline-item span {
+      color: rgba(151, 173, 232, 0.94);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .badge-strip {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      border-radius: 999px;
+      padding: 4px 7px;
+      border: 1px solid rgba(144, 170, 230, 0.5);
+      color: rgba(196, 210, 247, 0.96);
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    /* Sections */
+
+    .section {
+      margin-top: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(5, 8, 24, 0.96), rgba(7, 10, 30, 0.98));
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(180, 194, 240, 0.96);
+    }
+
+    .section-subtitle {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 880px) {
+      .services-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-list li {
+      position: relative;
+      padding-left: 16px;
+      color: #dde4ff;
+    }
+
+    .service-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 0.78rem;
+    }
+
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 880px) {
+      .outcome-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .metric-chip {
+      border-radius: 14px;
+      padding: 7px 8px;
+      background: radial-gradient(circle at top left, rgba(62, 166, 255, 0.16), rgba(4, 7, 22, 0.98));
+      border: 1px solid rgba(135, 164, 225, 0.5);
+      font-size: 0.78rem;
+      color: rgba(220, 230, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .metric-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.64rem;
+      color: rgba(160, 182, 234, 0.96);
+    }
+
+    .metric-value {
+      font-family: var(--mono);
+    }
+
+    .metric-note {
+      font-size: 0.68rem;
+      color: rgba(164, 184, 234, 0.9);
+    }
+
+    .story-copy {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .story-copy strong {
+      color: #e6ecff;
+      font-weight: 500;
+    }
+
+    .story-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(10, 20, 54, 0.85);
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(120, 162, 239, 0.7);
+      font-size: 0.72rem;
+      color: rgba(207, 218, 255, 0.96);
+      margin-left: 4px;
+    }
+
+    .story-highlight span {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: rgba(123, 212, 255, 0.96);
+    }
+
+    /* Right column */
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(5, 8, 24, 0.97), rgba(11, 17, 44, 0.98));
+      border: 1px solid var(--border-subtle);
+      padding: 14px 14px 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .contact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(158, 186, 245, 0.7);
+      background: radial-gradient(circle at top left, rgba(62, 166, 255, 0.16), rgba(7, 9, 22, 0.98));
+      font-size: 0.7rem;
+      color: rgba(205, 217, 255, 0.98);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .contact-badge span {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .contact-title {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      color: rgba(176, 193, 238, 0.98);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .field-label span {
+      font-size: 0.68rem;
+      color: rgba(146, 166, 218, 0.9);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .field {
+      margin-top: 2px;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(135, 160, 221, 0.55);
+      background: rgba(3, 7, 20, 0.96);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      padding: 7px 9px;
+      outline: none;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 70px;
+      max-height: 170px;
+      line-height: 1.4;
+    }
+
+    .input::placeholder,
+    .textarea::placeholder {
+      color: rgba(131, 147, 188, 0.9);
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: rgba(109, 182, 255, 0.95);
+      box-shadow: var(--focus-ring);
+      background: rgba(2, 7, 23, 0.98);
+    }
+
+    .select {
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, rgba(178, 197, 244, 0.96) 50%), linear-gradient(135deg, rgba(178, 197, 244, 0.96) 50%, transparent 50%);
+      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 26px;
+    }
+
+    .hint {
+      font-size: 0.7rem;
+      color: rgba(138, 157, 210, 0.96);
+      margin-top: 2px;
+    }
+
+    .error {
+      font-size: 0.72rem;
+      color: var(--danger);
+      margin-top: 2px;
+    }
+
+    .inline-metrics {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: rgba(144, 166, 220, 0.96);
+      margin-top: 6px;
+    }
+
+    .inline-metrics span {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .primary-btn {
+      flex: 1;
+      border-radius: 999px;
+      padding: 9px 14px;
+      border: 1px solid rgba(78, 192, 255, 0.9);
+      background: radial-gradient(circle at top left, rgba(58, 178, 255, 0.9), rgba(35, 115, 200, 0.98));
+      color: #020309;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.9);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+      filter: brightness(0.97);
+    }
+
+    .secondary-btn {
+      border-radius: 999px;
+      padding: 8px 10px;
+      border: 1px solid rgba(124, 149, 210, 0.85);
+      background: rgba(1, 5, 16, 0.96);
+      color: rgba(195, 210, 248, 0.98);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .secondary-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(123, 212, 255, 0.9);
+    }
+
+    .log {
+      margin-top: 8px;
+      border-radius: 12px;
+      background: rgba(2, 6, 18, 0.98);
+      border: 1px solid rgba(118, 142, 208, 0.55);
+      padding: 7px 8px 6px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(192, 210, 255, 0.96);
+      max-height: 120px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .log span {
+      color: rgba(123, 212, 255, 0.96);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.7rem;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 4px 7px;
+      border: 1px solid rgba(134, 162, 225, 0.65);
+      color: rgba(192, 210, 255, 0.96);
+      background: rgba(3, 7, 22, 0.96);
+    }
+
+    .footnote {
+      font-size: 0.7rem;
+      color: rgba(135, 155, 212, 0.94);
+      margin-top: 8px;
+    }
+
+    .footnote strong {
+      color: #e3ebff;
+    }
+
+    .footer {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: rgba(142, 163, 220, 0.96);
+    }
+
+    .footer a {
+      color: rgba(140, 197, 255, 0.98);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- LEFT COLUMN -->
+    <section>
+      <header class="hero-header">
+        <div class="brand-block">
+          <h1>Blue Team&nbsp;AI Solutions</h1>
+          <div class="brand-tag">Cloud · Identity · Incident Response</div>
+        </div>
+        <div class="status-pill" aria-label="Currently accepting new clients">
+          <div class="status-dot"></div>
+          <div class="status-label-main">Now Accepting</div>
+          <div class="pill-divider"></div>
+          <div class="status-label-sub">Limited 2026 client slots</div>
+        </div>
+      </header>
+
+      <section class="hero-main" aria-labelledby="hero-title">
+        <div class="hero-main-inner">
+          <div>
+            <div class="hero-text-eyebrow">AI‑assisted blue team engineering</div>
+            <h2 id="hero-title" class="hero-headline">
+              Turn chaotic<br />
+              security telemetry into <span>actionable response</span>.
+            </h2>
+            <p class="hero-subcopy">
+              I help defenders ship <strong>practical automation</strong> across Microsoft Defender, Azure, and Entra&nbsp;ID —
+              so your team spends less time clicking dashboards and more time closing real incidents.
+            </p>
+            <div class="hero-metadata-row">
+              <div class="meta-pill">
+                <div class="meta-dot"></div>
+                Azure / Entra ID · MDE · IR playbooks
+              </div>
+              <div class="meta-pill">
+                <div class="meta-dot"></div>
+                Hands‑on engineer, not a slide deck
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-visual" aria-label="Security operations snapshot">
+            <div class="hero-visual-grid">
+              <div class="panel-label">
+                Telemetry › Response loop
+                <span>Live  ·  00:03:27</span>
+              </div>
+              <div class="timeline" id="timeline">
+                <!-- JS will populate timeline events -->
+              </div>
+              <div class="badge-strip">
+                <div class="badge">Azure · Entra ID · MDE</div>
+                <div class="badge">Threat Intel · Automation</div>
+                <div class="badge">Hands‑on IR</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="services-title">
+        <div class="section-header">
+          <div>
+            <div class="section-title" id="services-title">Services</div>
+            <div class="section-subtitle">Designed for blue teams, SOCs, and security‑first engineering orgs.</div>
+          </div>
+          <div class="section-subtitle">Engagements typically start at a focused 2‑ to 4‑week sprint.</div>
+        </div>
+
+        <div class="services-grid">
+          <ul class="service-list">
+            <li>Build or tune Microsoft Defender for Endpoint detections, hunting queries, and triage views.</li>
+            <li>Harden Azure / Entra ID identity paths against common attack primitives and token abuse.</li>
+            <li>Design incident response runbooks that match how your team actually works under pressure.</li>
+            <li>Prototype realistic attack labs so analysts can rehearse before the next real escalation.</li>
+          </ul>
+          <div>
+            <div class="section-subtitle">Example outcomes</div>
+            <div class="outcome-grid">
+              <div class="metric-chip">
+                <div class="metric-label">Time‑to‑triage</div>
+                <div class="metric-value">From 35 min → 7 min</div>
+                <div class="metric-note">via tuned MDE views + KQL hunts</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-label">Noise reduction</div>
+                <div class="metric-value">30–50% alert volume</div>
+                <div class="metric-note">without losing real threat coverage</div>
+              </div>
+              <div class="metric-chip">
+                <div class="metric-label">Runbook clarity</div>
+                <div class="metric-value">“3‑step” IR flows</div>
+                <div class="metric-note">documented and tested with your team</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="story-title">
+        <div class="section-header">
+          <div>
+            <div class="section-title" id="story-title">Approach</div>
+            <div class="section-subtitle">Operator‑first. Tools‑agnostic. Outcomes measured in mean‑time‑to‑sleep.</div>
+          </div>
+        </div>
+        <p class="story-copy">
+          I’ve spent the last several years in the weeds of Microsoft‑centric environments — Azure, Entra ID, on‑prem AD, Microsoft Defender — building and
+          maintaining the same detections, playbooks, and investigations your team runs every day.
+          I bring that hands‑on experience plus modern AI tooling to help you automate the boring parts of defense without handing the keys to a black‑box vendor.
+        </p>
+        <p class="story-copy" style="margin-top:8px;">
+          Every engagement is structured as a small, high‑signal sprint: define the one or two incident types that really hurt,
+          instrument the telemetry, wire up automation where it actually saves time, and leave you with
+          <strong>living runbooks</strong>, not a static PDF.
+          <span class="story-highlight">Target<span>MTTR ↓</span></span>
+        </p>
+      </section>
+    </section>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="sidebar" aria-label="Contact and quick facts">
+      <section class="card" aria-labelledby="contact-title">
+        <div class="contact-badge">
+          <span></span>
+          Direct engineer access
+        </div>
+        <h2 id="contact-title" class="contact-title">Request a working session</h2>
+        <p class="contact-sub">
+          Send a short description of your environment and current pain. I’ll respond personally with a concrete next step, not a sales cadence.
+        </p>
+
+        <form class="contact-form" id="contact-form">
+          <div class="field">
+            <label class="field-label" for="field-name">
+              Name
+              <span>required</span>
+            </label>
+            <input id="field-name" class="input" type="text" name="name" placeholder="Your name or team name" autocomplete="name" />
+            <div class="error" data-error-for="name"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-email">
+              Work email
+              <span>required</span>
+            </label>
+            <input id="field-email" class="input" type="email" name="email" placeholder="you@company.com" autocomplete="email" />
+            <div class="error" data-error-for="email"></div>
+            <div class="hint">This goes straight to a monitored inbox, not a ticket queue.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-environment">
+              Environment focus
+              <span>optional</span>
+            </label>
+            <select id="field-environment" class="select" name="environment">
+              <option value="">Select an option</option>
+              <option value="microsoft">Microsoft 365 / Azure / Entra ID</option>
+              <option value="hybrid">Hybrid (on‑prem AD + Azure)</option>
+              <option value="multi">Multi‑cloud</option>
+              <option value="other">Other / not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-message">
+              What are you trying to fix?
+              <span>required</span>
+            </label>
+            <textarea id="field-message" class="textarea" name="message" placeholder="Example: “We’re drowning in Defender alerts and need a clear, automated triage path for critical incidents.”"></textarea>
+            <div class="error" data-error-for="message"></div>
+          </div>
+
+          <div class="inline-metrics">
+            <div>Avg. response: <span><span id="response-time">under 1 business day</span></span></div>
+            <div>Mode: <span>email intro → focused call</span></div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="primary-btn">
+              Send request
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button type="button" class="secondary-btn" id="copy-email-btn">
+              <span class="secondary-dot"></span>
+              Copy email
+            </button>
+          </div>
+
+          <div class="log" id="log" aria-live="polite">
+            <!-- JS log area -->
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="quick-facts-title">
+        <div class="section-header" style="margin-bottom:6px;">
+          <div>
+            <div class="section-title" id="quick-facts-title">Quick facts</div>
+            <div class="section-subtitle">Why bring in Blue Team&nbsp;AI Solutions.</div>
+          </div>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Hands‑on Microsoft defender experience</div>
+          <div class="pill">Azure / Entra ID identity focus</div>
+          <div class="pill">Incident response investigation background</div>
+          <div class="pill">Automation‑first; code, not just slides</div>
+        </div>
+        <p class="footnote">
+          <strong>Next step:</strong> share one concrete scenario you’d like to never firefight the same way again. We’ll start there.
+        </p>
+        <div class="footer">
+          <div>© <span id="year"></span> Blue Team&nbsp;AI Solutions</div>
+          <div>
+            Preferred contact: <a href="mailto:info@yourcyberdomain.com" id="email-link">info@yourcyberdomain.com</a>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    // --- Dynamic bits for a “live app” feel (no backend needed) ---
+
+    const emailAddress = "info@yourcyberdomain.com"; // swap for your actual intake alias
+    const emailLink = document.getElementById("email-link");
+    emailLink.textContent = emailAddress;
+    emailLink.href = "mailto:" + emailAddress;
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Fake “response time” ticker
+    const responseLabel = document.getElementById("response-time");
+    const responseOptions = [
+      "under 1 business day",
+      "same‑day for urgent incidents",
+      "within 4 business hours (P1)",
+    ];
+    let responseIndex = 0;
+    setInterval(() => {
+      responseIndex = (responseIndex + 1) % responseOptions.length;
+      responseLabel.textContent = responseOptions[responseIndex];
+    }, 9000);
+
+    // Timeline simulation on hero panel
+    const timelineEl = document.getElementById("timeline");
+    const timelineEvents = [
+      { label: "Defender alert", detail: "Suspicious lateral movement", tag: "MDE" },
+      { label: "Hunting query", detail: "KQL: identity‑linked anomalies", tag: "Entra ID" },
+      { label: "Playbook", detail: "Auto‑enrich with TI + owner", tag: "Logic Apps" },
+      { label: "Analyst focus", detail: "Triage only high‑fidelity chains", tag: "SOC" },
+    ];
+
+    function renderTimeline() {
+      timelineEl.innerHTML = "";
+      timelineEvents.forEach((evt, idx) => {
+        const row = document.createElement("div");
+        row.className = "timeline-item";
+        row.innerHTML = `
+          <div class="timeline-bullet" aria-hidden="true"></div>
+          <div>${evt.label} – ${evt.detail} <span>${evt.tag}</span></div>
+        `;
+        row.style.opacity = 0.35 + idx * 0.15;
+        timelineEl.appendChild(row);
+      });
+    }
+    renderTimeline();
+
+    // Simple rotation for subtle motion
+    let head = 0;
+    setInterval(() => {
+      head = (head + 1) % timelineEvents.length;
+      const rotated = timelineEvents.slice(head).concat(timelineEvents.slice(0, head));
+      rotated.forEach((evt, idx) => {
+        const node = timelineEl.children[idx];
+        node.querySelector("div:nth-child(2)").innerHTML =
+          `${evt.label} – ${evt.detail} <span>${evt.tag}</span>`;
+        node.style.opacity = 0.35 + idx * 0.15;
+      });
+    }, 7000);
+
+    // Contact form “fake submit” with validation and a console‑style log
+    const form = document.getElementById("contact-form");
+    const log = document.getElementById("log");
+
+    function logLine(text) {
+      const ts = new Date().toISOString().split("T")[1].slice(0, 8);
+      log.textContent = `[${ts}] ${text}\n` + log.textContent;
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const env = form.environment.value;
+      const message = form.message.value.trim();
+
+      // Reset errors
+      form.querySelectorAll(".error").forEach((el) => (el.textContent = ""));
+
+      let hasError = false;
+
+      if (!name) {
+        form.querySelector('[data-error-for="name"]').textContent = "Name is required.";
+        hasError = true;
+      }
+
+      if (!email) {
+        form.querySelector('[data-error-for="email"]').textContent = "Work email is required.";
+        hasError = true;
+      } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        form.querySelector('[data-error-for="email"]').textContent = "Please enter a valid email.";
+        hasError = true;
+      }
+
+      if (!message || message.length < 20) {
+        form.querySelector('[data-error-for="message"]').textContent =
+          "Add at least a sentence or two so we can respond with something useful.";
+        hasError = true;
+      }
+
+      if (hasError) {
+        logLine("validation_error: please complete the required fields.");
+        return;
+      }
+
+      const payload = {
+        name,
+        email,
+        environment: env || "(not specified)",
+        message,
+      };
+
+      logLine("queued: contact payload prepared. Paste into your intake system:");
+      logLine(JSON.stringify(payload, null, 2));
+
+      // You could swap this log for a real API call here.
+      form.reset();
+    });
+
+    // Copy email button
+    const copyBtn = document.getElementById("copy-email-btn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        logLine(`copied: ${emailAddress} → clipboard.`);
+      } catch {
+        logLine("clipboard_error: could not copy email, please copy manually.");
+      }
+    });
+  </script>
+</body>
+</html>
